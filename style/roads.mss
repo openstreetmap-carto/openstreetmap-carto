@@ -2559,19 +2559,25 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
    painted, so a run of n bars is 2n-1 equal slots wide. The count is chosen per
    road class to keep the bars in the same range of a couple of pixels rather
    than letting them grow with the road: five for the classes drawn at full
-   width, three for the narrower ones.
+   width, three for the narrower ones. Service roads are too narrow for three
+   and get a pair, which only hints at the crossing.
 
    The bars stop short of the edge of the road fill, so the outer ones stay
-   clear of the casing.
+   clear of the casing. Each bar has a halo of the colour of the road fill
+   twice as wide as the bar, so the halos of neighbouring bars meet and the
+   bars are drawn on plain road fill rather than over what is drawn on the road
+   under them: the pattern of an unpaved road, and the dots of access
+   restrictions.
 
    A refuge from crossing:island=yes belongs to the road rather than to the
    markings, so the query returns it as a feature of its own (int_crossing_part)
    over the middle half of the marking depth: it reads as a patch rather than
    as a stripe running the whole way over the road. The bar counts are odd, so
    the refuge takes the place of the bar on the centre line, which is hidden
-   where there is one. */
+   where there is one. Service roads are drawn without a refuge. */
 
 @crossing-span: 0.8;
+@crossing-bar-2: @crossing-span / 3;
 @crossing-bar-3: @crossing-span / 5;
 @crossing-bar-5: @crossing-span / 9;
 
@@ -2584,6 +2590,25 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
   [feature = 'crossing_tertiary'] {
     [zoom >= 18] {
       [int_crossing_part = 'bars'] {
+        halo_c/line-width: 2 * @crossing-bar-5 * [line_width] - 4 * @crossing-bar-5 * [casing_width];
+        halo_l/line-width: 2 * @crossing-bar-5 * [line_width] - 4 * @crossing-bar-5 * [casing_width];
+        halo_r/line-width: 2 * @crossing-bar-5 * [line_width] - 4 * @crossing-bar-5 * [casing_width];
+        halo_ll/line-width: 2 * @crossing-bar-5 * [line_width] - 4 * @crossing-bar-5 * [casing_width];
+        halo_rr/line-width: 2 * @crossing-bar-5 * [line_width] - 4 * @crossing-bar-5 * [casing_width];
+        halo_l/line-offset: 2 * @crossing-bar-5 * [line_width] - 4 * @crossing-bar-5 * [casing_width];
+        halo_r/line-offset: -2 * @crossing-bar-5 * [line_width] + 4 * @crossing-bar-5 * [casing_width];
+        halo_ll/line-offset: 4 * @crossing-bar-5 * [line_width] - 8 * @crossing-bar-5 * [casing_width];
+        halo_rr/line-offset: -4 * @crossing-bar-5 * [line_width] + 8 * @crossing-bar-5 * [casing_width];
+        halo_c/line-join: round;
+        halo_l/line-join: round;
+        halo_r/line-join: round;
+        halo_ll/line-join: round;
+        halo_rr/line-join: round;
+        halo_c/line-cap: square;
+        halo_l/line-cap: square;
+        halo_r/line-cap: square;
+        halo_ll/line-cap: square;
+        halo_rr/line-cap: square;
         bar_c/line-width: @crossing-bar-5 * [line_width] - 2 * @crossing-bar-5 * [casing_width];
         bar_l/line-width: @crossing-bar-5 * [line_width] - 2 * @crossing-bar-5 * [casing_width];
         bar_r/line-width: @crossing-bar-5 * [line_width] - 2 * @crossing-bar-5 * [casing_width];
@@ -2612,9 +2637,45 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
           bar_ll/line-color: @crossing-marking-light;
           bar_rr/line-color: @crossing-marking-light;
         }
+        [feature = 'crossing_motorway'] {
+          halo_c/line-color: @motorway-fill;
+          halo_l/line-color: @motorway-fill;
+          halo_r/line-color: @motorway-fill;
+          halo_ll/line-color: @motorway-fill;
+          halo_rr/line-color: @motorway-fill;
+        }
+        [feature = 'crossing_trunk'] {
+          halo_c/line-color: @trunk-fill;
+          halo_l/line-color: @trunk-fill;
+          halo_r/line-color: @trunk-fill;
+          halo_ll/line-color: @trunk-fill;
+          halo_rr/line-color: @trunk-fill;
+        }
+        [feature = 'crossing_primary'] {
+          halo_c/line-color: @primary-fill;
+          halo_l/line-color: @primary-fill;
+          halo_r/line-color: @primary-fill;
+          halo_ll/line-color: @primary-fill;
+          halo_rr/line-color: @primary-fill;
+        }
+        [feature = 'crossing_secondary'] {
+          halo_c/line-color: @secondary-fill;
+          halo_l/line-color: @secondary-fill;
+          halo_r/line-color: @secondary-fill;
+          halo_ll/line-color: @secondary-fill;
+          halo_rr/line-color: @secondary-fill;
+        }
+        [feature = 'crossing_tertiary'] {
+          halo_c/line-color: @tertiary-fill;
+          halo_l/line-color: @tertiary-fill;
+          halo_r/line-color: @tertiary-fill;
+          halo_ll/line-color: @tertiary-fill;
+          halo_rr/line-color: @tertiary-fill;
+        }
         /* the refuge is drawn on the centre line instead, and the bar there
            would only show through at either end of it */
         [int_crossing_island = 'yes'] {
+          halo_c/line-opacity: 0;
           bar_c/line-opacity: 0;
         }
       }
@@ -2635,6 +2696,17 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
   [feature = 'crossing_road'] {
     [zoom >= 18] {
       [int_crossing_part = 'bars'] {
+        halo_c/line-width: 2 * @crossing-bar-3 * [line_width] - 4 * @crossing-bar-3 * [casing_width];
+        halo_l/line-width: 2 * @crossing-bar-3 * [line_width] - 4 * @crossing-bar-3 * [casing_width];
+        halo_r/line-width: 2 * @crossing-bar-3 * [line_width] - 4 * @crossing-bar-3 * [casing_width];
+        halo_l/line-offset: 2 * @crossing-bar-3 * [line_width] - 4 * @crossing-bar-3 * [casing_width];
+        halo_r/line-offset: -2 * @crossing-bar-3 * [line_width] + 4 * @crossing-bar-3 * [casing_width];
+        halo_c/line-join: round;
+        halo_l/line-join: round;
+        halo_r/line-join: round;
+        halo_c/line-cap: square;
+        halo_l/line-cap: square;
+        halo_r/line-cap: square;
         bar_c/line-width: @crossing-bar-3 * [line_width] - 2 * @crossing-bar-3 * [casing_width];
         bar_l/line-width: @crossing-bar-3 * [line_width] - 2 * @crossing-bar-3 * [casing_width];
         bar_r/line-width: @crossing-bar-3 * [line_width] - 2 * @crossing-bar-3 * [casing_width];
@@ -2658,7 +2730,49 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
           bar_l/line-color: @crossing-marking-road;
           bar_r/line-color: @crossing-marking-road;
         }
+        [feature = 'crossing_motorway_link'] {
+          halo_c/line-color: @motorway-fill;
+          halo_l/line-color: @motorway-fill;
+          halo_r/line-color: @motorway-fill;
+        }
+        [feature = 'crossing_trunk_link'] {
+          halo_c/line-color: @trunk-fill;
+          halo_l/line-color: @trunk-fill;
+          halo_r/line-color: @trunk-fill;
+        }
+        [feature = 'crossing_primary_link'] {
+          halo_c/line-color: @primary-fill;
+          halo_l/line-color: @primary-fill;
+          halo_r/line-color: @primary-fill;
+        }
+        [feature = 'crossing_secondary_link'] {
+          halo_c/line-color: @secondary-fill;
+          halo_l/line-color: @secondary-fill;
+          halo_r/line-color: @secondary-fill;
+        }
+        [feature = 'crossing_tertiary_link'] {
+          halo_c/line-color: @tertiary-fill;
+          halo_l/line-color: @tertiary-fill;
+          halo_r/line-color: @tertiary-fill;
+        }
+        [feature = 'crossing_unclassified'],
+        [feature = 'crossing_residential'] {
+          halo_c/line-color: @residential-fill;
+          halo_l/line-color: @residential-fill;
+          halo_r/line-color: @residential-fill;
+        }
+        [feature = 'crossing_living_street'] {
+          halo_c/line-color: @living-street-fill;
+          halo_l/line-color: @living-street-fill;
+          halo_r/line-color: @living-street-fill;
+        }
+        [feature = 'crossing_road'] {
+          halo_c/line-color: @road-fill;
+          halo_l/line-color: @road-fill;
+          halo_r/line-color: @road-fill;
+        }
         [int_crossing_island = 'yes'] {
+          halo_c/line-opacity: 0;
           bar_c/line-opacity: 0;
         }
       }
@@ -2667,16 +2781,41 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
       }
     }
   }
+  /* two bars on service roads */
+  [feature = 'crossing_service'] {
+    [zoom >= 18][int_crossing_part = 'bars'] {
+      /* halos twice as wide as the bars would reach over the casing, so
+         the two cover the same patch as those of three bars instead */
+      halo_l/line-width: 3 * @crossing-bar-3 * [line_width] - 6 * @crossing-bar-3 * [casing_width];
+      halo_r/line-width: 3 * @crossing-bar-3 * [line_width] - 6 * @crossing-bar-3 * [casing_width];
+      halo_l/line-offset: 1.5 * @crossing-bar-3 * [line_width] - 3 * @crossing-bar-3 * [casing_width];
+      halo_r/line-offset: 3 * @crossing-bar-3 * [casing_width] - 1.5 * @crossing-bar-3 * [line_width];
+      halo_l/line-join: round;
+      halo_r/line-join: round;
+      halo_l/line-cap: square;
+      halo_r/line-cap: square;
+      bar_l/line-width: @crossing-bar-2 * [line_width] - 2 * @crossing-bar-2 * [casing_width];
+      bar_r/line-width: @crossing-bar-2 * [line_width] - 2 * @crossing-bar-2 * [casing_width];
+      bar_l/line-offset: @crossing-bar-2 * [line_width] - 2 * @crossing-bar-2 * [casing_width];
+      bar_r/line-offset: 2 * @crossing-bar-2 * [casing_width] - @crossing-bar-2 * [line_width];
+      bar_l/line-join: round;
+      bar_r/line-join: round;
+      bar_l/line-color: @crossing-marking;
+      bar_r/line-color: @crossing-marking;
+      halo_l/line-color: @service-fill;
+      halo_r/line-color: @service-fill;
+    }
+  }
   /* the refuge is the same on every class */
   [feature = 'crossing_motorway'],
-  [feature = 'crossing_motorway_link'],
   [feature = 'crossing_trunk'],
-  [feature = 'crossing_trunk_link'],
   [feature = 'crossing_primary'],
-  [feature = 'crossing_primary_link'],
   [feature = 'crossing_secondary'],
-  [feature = 'crossing_secondary_link'],
   [feature = 'crossing_tertiary'],
+  [feature = 'crossing_motorway_link'],
+  [feature = 'crossing_trunk_link'],
+  [feature = 'crossing_primary_link'],
+  [feature = 'crossing_secondary_link'],
   [feature = 'crossing_tertiary_link'],
   [feature = 'crossing_unclassified'],
   [feature = 'crossing_residential'],
