@@ -1294,51 +1294,51 @@
   }
 
   [feature = 'leisure_sauna'][zoom >= 17] {
-     marker-file: url('symbols/leisure/sauna.svg');
-     marker-fill: @leisure-green;
-     marker-clip: false;
-   }
+    marker-file: url('symbols/leisure/sauna.svg');
+    marker-fill: @leisure-green;
+    marker-clip: false;
+  }
 
   [feature = 'leisure_beach_resort'][zoom >= 16] {
-     marker-file: url('symbols/leisure/beach_resort.svg');
-     marker-fill: @leisure-green;
-     marker-clip: false;
-   }
+    marker-file: url('symbols/leisure/beach_resort.svg');
+    marker-fill: @leisure-green;
+    marker-clip: false;
+  }
 
   [feature = 'leisure_bowling_alley'][zoom >= 17] {
-     marker-file: url('symbols/leisure/bowling_alley.svg');
-     marker-fill: @leisure-green;
-     marker-clip: false;
-   }
+    marker-file: url('symbols/leisure/bowling_alley.svg');
+    marker-fill: @leisure-green;
+    marker-clip: false;
+  }
 
   [feature = 'leisure_outdoor_seating'][zoom >= 19] {
-     marker-file: url('symbols/leisure/outdoor_seating.svg');
-     marker-fill: @leisure-green;
-     marker-clip: false;
-   }
+    marker-file: url('symbols/leisure/outdoor_seating.svg');
+    marker-fill: @leisure-green;
+    marker-clip: false;
+  }
 
   [feature = 'leisure_bird_hide'][zoom >= 17] {
-     marker-file: url('symbols/leisure/bird_hide.svg');
-     marker-fill: @leisure-green;
-     marker-clip: false;
-   }
+    marker-file: url('symbols/leisure/bird_hide.svg');
+    marker-fill: @leisure-green;
+    marker-clip: false;
+  }
 
   [feature = 'leisure_amusement_arcade'][zoom >= 17] {
-     marker-file: url('symbols/leisure/amusement_arcade.svg');
-     marker-fill: @leisure-green;
-     marker-clip: false;
-   }
+    marker-file: url('symbols/leisure/amusement_arcade.svg');
+    marker-fill: @leisure-green;
+    marker-clip: false;
+  }
 
   [feature = 'leisure_fishing'][zoom >= 17] {
-     marker-file: url('symbols/leisure/fishing.svg');
-     marker-fill: @leisure-green;
-     marker-clip: false;
+    marker-file: url('symbols/leisure/fishing.svg');
+    marker-fill: @leisure-green;
+    marker-clip: false;
   }
 
   [feature = 'leisure_dance'][zoom >= 17] {
-     marker-file: url('symbols/leisure/dance.svg');
-     marker-fill: @leisure-green;
-     marker-clip: false;
+    marker-file: url('symbols/leisure/dance.svg');
+    marker-fill: @leisure-green;
+    marker-clip: false;
   }
 
   // Slipway tagging on points - slipway on lines is defined later
