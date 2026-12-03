@@ -895,12 +895,10 @@ Layer:
                       FROM planet_osm_point
                       WHERE way && !bbox!
                         AND Z(!scale_denominator!) >= 18
+                        -- every crossing: the secondary tags on markings and signals follow
+                        -- competing schemes, and drawing only some of them would suggest
+                        -- adding tags that may not apply
                         AND highway = 'crossing'
-                        -- marked, preferring crossing:markings over the crossing key
-                        AND CASE
-                              WHEN tags->'crossing:markings' IS NOT NULL THEN tags->'crossing:markings' <> 'no'
-                              ELSE tags->'crossing' IN ('marked', 'zebra', 'uncontrolled', 'traffic_signals')
-                            END
                   ) AS node
                   -- the roads through the node: the roads the node is a vertex of. osm2pgsql
                   -- makes the vertices of a way from the locations of its nodes, so they
