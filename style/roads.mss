@@ -7,6 +7,18 @@
 @pedestrian-fill: #dddde8;
 @raceway-fill: #ffc0cb;
 @road-fill: #ddd;
+/* Pedestrian crossing markings. Like the access markings below, these are kept
+   in a narrow band of greys and picked to contrast with the fill of the road
+   they are drawn on: lighter than the fill for the saturated colours of the
+   main road classes, darker than it for the white and near white fills of the
+   minor ones. */
+@crossing-marking: #cfcfcf;
+@crossing-marking-light: #f7f7f7;
+@crossing-marking-road: #bdbdbd;
+/* The refuge of a crossing with crossing:island=yes. A neutral kerb grey
+   rather than the casing colour of the road: those are saturated identity
+   colours on the main classes and read as a marking rather than as a kerb. */
+@crossing-island: #8f8f8f;
 @footway-fill: salmon;
 @footway-fill-noaccess: #bbbbbb;
 @steps-fill: @footway-fill;
@@ -2526,6 +2538,291 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
       access/line-dasharray: 6,8;
       [zoom >= 17] {
         access/line-width: 2;
+      }
+    }
+  }
+}
+
+/* Pedestrian crossings mapped as highway=crossing nodes.
+
+   The features are short pieces of the road centre line, centred on the
+   crossing node and running along the road, so the bars are drawn along the
+   direction of traffic and are spread across the road with line-offset -- the
+   same way the markings are painted in reality. The width of the road fill is
+   [line_width] less the two casings of [casing_width] (see carto_line_widths()
+   in functions.sql), so the layout is written once here rather than for every
+   road class and zoom level. Carto drops the parentheses of grouped field
+   expressions, so the products with the fill width are written out term by
+   term below.
+
+   The bars and the gaps between them are of equal width, and so is the gap
+   between the outer bars and the casing: a run of n bars divides the road
+   fill into 2n+1 equal stripes. The count is chosen per road class to keep the
+   bars in the same range of a couple of pixels rather than letting them grow
+   with the road: five for the classes drawn at full width, three for the
+   narrower ones. highway=service and highway=road, which are narrower still,
+   get a pair, which only hints at the crossing.
+
+   Each bar has a halo of the colour of the road fill twice as wide as the
+   bar, so the halos of neighbouring bars meet and the bars are drawn on plain
+   road fill rather than over what is drawn on the road under them: the
+   pattern of an unpaved road, and the dots of access restrictions. The halos
+   of the outer bars end half a stripe short of the casing.
+
+   A refuge from crossing:island=yes belongs to the road rather than to the
+   markings, so the query returns it as a feature of its own (int_crossing_part)
+   over the middle half of the marking depth: it reads as a patch rather than
+   as a stripe running the whole way over the road. The bar counts are odd, so
+   the refuge takes the place of the bar on the centre line, which is hidden
+   where there is one. The roads with a pair of bars are drawn without a
+   refuge. */
+
+@crossing-bar-2: 1 / 5;
+@crossing-bar-3: 1 / 7;
+@crossing-bar-5: 1 / 11;
+
+#roads-fill::fill {
+  /* five bars on the classes drawn at full width */
+  [feature = 'crossing_motorway'],
+  [feature = 'crossing_trunk'],
+  [feature = 'crossing_primary'],
+  [feature = 'crossing_secondary'],
+  [feature = 'crossing_tertiary'] {
+    [zoom >= 18] {
+      [int_crossing_part = 'bars'] {
+        halo_c/line-width: 2 * @crossing-bar-5 * [line_width] - 4 * @crossing-bar-5 * [casing_width];
+        halo_l/line-width: 2 * @crossing-bar-5 * [line_width] - 4 * @crossing-bar-5 * [casing_width];
+        halo_r/line-width: 2 * @crossing-bar-5 * [line_width] - 4 * @crossing-bar-5 * [casing_width];
+        halo_ll/line-width: 2 * @crossing-bar-5 * [line_width] - 4 * @crossing-bar-5 * [casing_width];
+        halo_rr/line-width: 2 * @crossing-bar-5 * [line_width] - 4 * @crossing-bar-5 * [casing_width];
+        halo_l/line-offset: 2 * @crossing-bar-5 * [line_width] - 4 * @crossing-bar-5 * [casing_width];
+        halo_r/line-offset: -2 * @crossing-bar-5 * [line_width] + 4 * @crossing-bar-5 * [casing_width];
+        halo_ll/line-offset: 4 * @crossing-bar-5 * [line_width] - 8 * @crossing-bar-5 * [casing_width];
+        halo_rr/line-offset: -4 * @crossing-bar-5 * [line_width] + 8 * @crossing-bar-5 * [casing_width];
+        halo_c/line-join: round;
+        halo_l/line-join: round;
+        halo_r/line-join: round;
+        halo_ll/line-join: round;
+        halo_rr/line-join: round;
+        halo_c/line-cap: square;
+        halo_l/line-cap: square;
+        halo_r/line-cap: square;
+        halo_ll/line-cap: square;
+        halo_rr/line-cap: square;
+        bar_c/line-width: @crossing-bar-5 * [line_width] - 2 * @crossing-bar-5 * [casing_width];
+        bar_l/line-width: @crossing-bar-5 * [line_width] - 2 * @crossing-bar-5 * [casing_width];
+        bar_r/line-width: @crossing-bar-5 * [line_width] - 2 * @crossing-bar-5 * [casing_width];
+        bar_ll/line-width: @crossing-bar-5 * [line_width] - 2 * @crossing-bar-5 * [casing_width];
+        bar_rr/line-width: @crossing-bar-5 * [line_width] - 2 * @crossing-bar-5 * [casing_width];
+        bar_l/line-offset: 2 * @crossing-bar-5 * [line_width] - 4 * @crossing-bar-5 * [casing_width];
+        bar_r/line-offset: -2 * @crossing-bar-5 * [line_width] + 4 * @crossing-bar-5 * [casing_width];
+        bar_ll/line-offset: 4 * @crossing-bar-5 * [line_width] - 8 * @crossing-bar-5 * [casing_width];
+        bar_rr/line-offset: -4 * @crossing-bar-5 * [line_width] + 8 * @crossing-bar-5 * [casing_width];
+        bar_c/line-join: round;
+        bar_l/line-join: round;
+        bar_r/line-join: round;
+        bar_ll/line-join: round;
+        bar_rr/line-join: round;
+        bar_c/line-color: @crossing-marking;
+        bar_l/line-color: @crossing-marking;
+        bar_r/line-color: @crossing-marking;
+        bar_ll/line-color: @crossing-marking;
+        bar_rr/line-color: @crossing-marking;
+        [feature = 'crossing_motorway'],
+        [feature = 'crossing_trunk'],
+        [feature = 'crossing_primary'] {
+          bar_c/line-color: @crossing-marking-light;
+          bar_l/line-color: @crossing-marking-light;
+          bar_r/line-color: @crossing-marking-light;
+          bar_ll/line-color: @crossing-marking-light;
+          bar_rr/line-color: @crossing-marking-light;
+        }
+        [feature = 'crossing_motorway'] {
+          halo_c/line-color: @motorway-fill;
+          halo_l/line-color: @motorway-fill;
+          halo_r/line-color: @motorway-fill;
+          halo_ll/line-color: @motorway-fill;
+          halo_rr/line-color: @motorway-fill;
+        }
+        [feature = 'crossing_trunk'] {
+          halo_c/line-color: @trunk-fill;
+          halo_l/line-color: @trunk-fill;
+          halo_r/line-color: @trunk-fill;
+          halo_ll/line-color: @trunk-fill;
+          halo_rr/line-color: @trunk-fill;
+        }
+        [feature = 'crossing_primary'] {
+          halo_c/line-color: @primary-fill;
+          halo_l/line-color: @primary-fill;
+          halo_r/line-color: @primary-fill;
+          halo_ll/line-color: @primary-fill;
+          halo_rr/line-color: @primary-fill;
+        }
+        [feature = 'crossing_secondary'] {
+          halo_c/line-color: @secondary-fill;
+          halo_l/line-color: @secondary-fill;
+          halo_r/line-color: @secondary-fill;
+          halo_ll/line-color: @secondary-fill;
+          halo_rr/line-color: @secondary-fill;
+        }
+        [feature = 'crossing_tertiary'] {
+          halo_c/line-color: @tertiary-fill;
+          halo_l/line-color: @tertiary-fill;
+          halo_r/line-color: @tertiary-fill;
+          halo_ll/line-color: @tertiary-fill;
+          halo_rr/line-color: @tertiary-fill;
+        }
+        /* the refuge is drawn on the centre line instead, and the bar there
+           would only show through at either end of it */
+        [int_crossing_island = 'yes'] {
+          halo_c/line-opacity: 0;
+          bar_c/line-opacity: 0;
+        }
+      }
+      [int_crossing_part = 'island'] {
+        island/line-width: @crossing-bar-5 * [line_width] - 2 * @crossing-bar-5 * [casing_width];
+      }
+    }
+  }
+  /* three bars on the narrower classes */
+  [feature = 'crossing_motorway_link'],
+  [feature = 'crossing_trunk_link'],
+  [feature = 'crossing_primary_link'],
+  [feature = 'crossing_secondary_link'],
+  [feature = 'crossing_tertiary_link'],
+  [feature = 'crossing_unclassified'],
+  [feature = 'crossing_residential'],
+  [feature = 'crossing_living_street'] {
+    [zoom >= 18] {
+      [int_crossing_part = 'bars'] {
+        halo_c/line-width: 2 * @crossing-bar-3 * [line_width] - 4 * @crossing-bar-3 * [casing_width];
+        halo_l/line-width: 2 * @crossing-bar-3 * [line_width] - 4 * @crossing-bar-3 * [casing_width];
+        halo_r/line-width: 2 * @crossing-bar-3 * [line_width] - 4 * @crossing-bar-3 * [casing_width];
+        halo_l/line-offset: 2 * @crossing-bar-3 * [line_width] - 4 * @crossing-bar-3 * [casing_width];
+        halo_r/line-offset: -2 * @crossing-bar-3 * [line_width] + 4 * @crossing-bar-3 * [casing_width];
+        halo_c/line-join: round;
+        halo_l/line-join: round;
+        halo_r/line-join: round;
+        halo_c/line-cap: square;
+        halo_l/line-cap: square;
+        halo_r/line-cap: square;
+        bar_c/line-width: @crossing-bar-3 * [line_width] - 2 * @crossing-bar-3 * [casing_width];
+        bar_l/line-width: @crossing-bar-3 * [line_width] - 2 * @crossing-bar-3 * [casing_width];
+        bar_r/line-width: @crossing-bar-3 * [line_width] - 2 * @crossing-bar-3 * [casing_width];
+        bar_l/line-offset: 2 * @crossing-bar-3 * [line_width] - 4 * @crossing-bar-3 * [casing_width];
+        bar_r/line-offset: -2 * @crossing-bar-3 * [line_width] + 4 * @crossing-bar-3 * [casing_width];
+        bar_c/line-join: round;
+        bar_l/line-join: round;
+        bar_r/line-join: round;
+        bar_c/line-color: @crossing-marking;
+        bar_l/line-color: @crossing-marking;
+        bar_r/line-color: @crossing-marking;
+        [feature = 'crossing_motorway_link'],
+        [feature = 'crossing_trunk_link'],
+        [feature = 'crossing_primary_link'] {
+          bar_c/line-color: @crossing-marking-light;
+          bar_l/line-color: @crossing-marking-light;
+          bar_r/line-color: @crossing-marking-light;
+        }
+        [feature = 'crossing_motorway_link'] {
+          halo_c/line-color: @motorway-fill;
+          halo_l/line-color: @motorway-fill;
+          halo_r/line-color: @motorway-fill;
+        }
+        [feature = 'crossing_trunk_link'] {
+          halo_c/line-color: @trunk-fill;
+          halo_l/line-color: @trunk-fill;
+          halo_r/line-color: @trunk-fill;
+        }
+        [feature = 'crossing_primary_link'] {
+          halo_c/line-color: @primary-fill;
+          halo_l/line-color: @primary-fill;
+          halo_r/line-color: @primary-fill;
+        }
+        [feature = 'crossing_secondary_link'] {
+          halo_c/line-color: @secondary-fill;
+          halo_l/line-color: @secondary-fill;
+          halo_r/line-color: @secondary-fill;
+        }
+        [feature = 'crossing_tertiary_link'] {
+          halo_c/line-color: @tertiary-fill;
+          halo_l/line-color: @tertiary-fill;
+          halo_r/line-color: @tertiary-fill;
+        }
+        [feature = 'crossing_unclassified'],
+        [feature = 'crossing_residential'] {
+          halo_c/line-color: @residential-fill;
+          halo_l/line-color: @residential-fill;
+          halo_r/line-color: @residential-fill;
+        }
+        [feature = 'crossing_living_street'] {
+          halo_c/line-color: @living-street-fill;
+          halo_l/line-color: @living-street-fill;
+          halo_r/line-color: @living-street-fill;
+        }
+        [int_crossing_island = 'yes'] {
+          halo_c/line-opacity: 0;
+          bar_c/line-opacity: 0;
+        }
+      }
+      [int_crossing_part = 'island'] {
+        island/line-width: @crossing-bar-3 * [line_width] - 2 * @crossing-bar-3 * [casing_width];
+      }
+    }
+  }
+  /* two bars on the roads as narrow as service roads */
+  [feature = 'crossing_service'],
+  [feature = 'crossing_road'] {
+    [zoom >= 18][int_crossing_part = 'bars'] {
+      halo_l/line-width: 2 * @crossing-bar-2 * [line_width] - 4 * @crossing-bar-2 * [casing_width];
+      halo_r/line-width: 2 * @crossing-bar-2 * [line_width] - 4 * @crossing-bar-2 * [casing_width];
+      halo_l/line-offset: @crossing-bar-2 * [line_width] - 2 * @crossing-bar-2 * [casing_width];
+      halo_r/line-offset: 2 * @crossing-bar-2 * [casing_width] - @crossing-bar-2 * [line_width];
+      halo_l/line-join: round;
+      halo_r/line-join: round;
+      halo_l/line-cap: square;
+      halo_r/line-cap: square;
+      bar_l/line-width: @crossing-bar-2 * [line_width] - 2 * @crossing-bar-2 * [casing_width];
+      bar_r/line-width: @crossing-bar-2 * [line_width] - 2 * @crossing-bar-2 * [casing_width];
+      bar_l/line-offset: @crossing-bar-2 * [line_width] - 2 * @crossing-bar-2 * [casing_width];
+      bar_r/line-offset: 2 * @crossing-bar-2 * [casing_width] - @crossing-bar-2 * [line_width];
+      bar_l/line-join: round;
+      bar_r/line-join: round;
+      bar_l/line-color: @crossing-marking;
+      bar_r/line-color: @crossing-marking;
+      [feature = 'crossing_road'] {
+        bar_l/line-color: @crossing-marking-road;
+        bar_r/line-color: @crossing-marking-road;
+      }
+      [feature = 'crossing_service'] {
+        halo_l/line-color: @service-fill;
+        halo_r/line-color: @service-fill;
+      }
+      [feature = 'crossing_road'] {
+        halo_l/line-color: @road-fill;
+        halo_r/line-color: @road-fill;
+      }
+    }
+  }
+  /* the refuge is the same on every class */
+  [feature = 'crossing_motorway'],
+  [feature = 'crossing_trunk'],
+  [feature = 'crossing_primary'],
+  [feature = 'crossing_secondary'],
+  [feature = 'crossing_tertiary'],
+  [feature = 'crossing_motorway_link'],
+  [feature = 'crossing_trunk_link'],
+  [feature = 'crossing_primary_link'],
+  [feature = 'crossing_secondary_link'],
+  [feature = 'crossing_tertiary_link'],
+  [feature = 'crossing_unclassified'],
+  [feature = 'crossing_residential'],
+  [feature = 'crossing_living_street'] {
+    [zoom >= 18] {
+      [int_crossing_part = 'island'] {
+        island/line-color: @crossing-island;
+        island/line-join: round;
+        island/line-cap: round;
       }
     }
   }
