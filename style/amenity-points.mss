@@ -2053,27 +2053,25 @@
     }
   }
 
-  [feature = 'leisure_playground'],
-  [feature = 'leisure_dog_park'],
-  [feature = 'leisure_fitness_centre'],
-  [feature = 'leisure_fitness_station'] {
-    [zoom >= 17] {
-      text-name: "[name]";
-      text-size: @standard-font-size;
-      text-wrap-width: @standard-wrap-width;
-      text-line-spacing: @standard-line-spacing-size;
-      text-dy: 13;
-      text-fill: @leisure-green;
-      text-face-name: @standard-font;
-      text-halo-fill: @standard-halo-fill;
-      text-halo-radius: @standard-halo-radius;
-      [feature = 'leisure_dog_park'] { 
-        text-halo-radius: @standard-halo-radius * 1.5; /* Extra halo needed to stand out from paw pattern. */
-      }
-      [int_access = 'restricted'] {
-        text-fill: darken(@park, 50%);
-        text-halo-radius: 0;
-      }
+  [feature = 'leisure_playground'][zoom >= 17],
+  [feature = 'leisure_dog_park'][zoom >= 17],
+  [feature = 'leisure_fitness_centre'][zoom >= 17],
+  [feature = 'leisure_fitness_station'][zoom >= 18] {
+    text-name: "[name]";
+    text-size: @standard-font-size;
+    text-wrap-width: @standard-wrap-width;
+    text-line-spacing: @standard-line-spacing-size;
+    text-dy: 13;
+    text-fill: @leisure-green;
+    text-face-name: @standard-font;
+    text-halo-fill: @standard-halo-fill;
+    text-halo-radius: @standard-halo-radius;
+    [feature = 'leisure_dog_park'] { 
+      text-halo-radius: @standard-halo-radius * 1.5; /* Extra halo needed to stand out from paw pattern. */
+    }
+    [int_access = 'restricted'] {
+      text-fill: darken(@park, 50%);
+      text-halo-radius: 0;
     }
   }
 
