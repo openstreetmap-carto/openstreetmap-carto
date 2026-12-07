@@ -1,0 +1,8 @@
+mss_files:
+  - amenity-points.mss
+
+svgs:
+  - source: bus_station.svg
+    destination: amenity/bus_station.svg
+    colors:
+      "#000": "@transportation-icon"
