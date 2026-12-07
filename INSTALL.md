@@ -131,6 +131,10 @@ Some colours, SVGs and other files are generated with helper scripts. Not all us
     ```bash
     python3 -m pip install --break-system-packages --user colormath2 numpy
     ```
+* [`generate_shields.py`](./scripts/generate_shields.py) also requires [`lxml`](https://lxml.de/) (`python3-lxml` on Debian-derived systems) in addition to the road-colour dependencies above. To install it with pip, run:
+    ```bash
+    python3 -m pip install --break-system-packages --user lxml
+    ```
 
 ### For deployment
 
