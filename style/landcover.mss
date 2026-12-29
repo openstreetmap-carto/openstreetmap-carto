@@ -884,6 +884,26 @@
   }
 }
 
+#planters[zoom >= 18] {
+  [feature = 'area'] {
+    polygon-fill: @grass;
+    polygon-pattern-file: url('symbols/flowerbed_high_zoom.svg');
+    polygon-pattern-alignment: global;
+    [way_pixels >= 4]  { polygon-gamma: 0.75; polygon-pattern-gamma: 0.75; }
+    [way_pixels >= 64] { polygon-gamma: 0.3;  polygon-pattern-gamma: 0.3; }
+    line-color: #888;
+    line-join: round;
+    line-width: 0.75;
+    [zoom >= 19] { line-width: 1; }
+  }
+  [feature = 'node'] {
+    marker-file: url('symbols/man_made/planter.svg');
+    marker-clip: false;
+    marker-allow-overlap: true;
+    marker-ignore-placement: true;
+  }
+}
+
 #tourism-boundary {
   [tourism = 'zoo'][zoom >= 10][way_pixels >= 750],
   [tourism = 'zoo'][zoom >= 17],

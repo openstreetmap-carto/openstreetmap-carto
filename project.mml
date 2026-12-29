@@ -1311,6 +1311,29 @@ Layer:
         ) AS aerialways
     properties:
       minzoom: 12
+  # Draw above paved pedestrian areas, which would otherwise hide planters.
+  - id: planters
+    <<: *extents
+    Datasource:
+      <<: *osm2pgsql
+      table: |-
+        (SELECT
+            way_area / NULLIF(POW(!scale_denominator!*0.001*0.28,2),0) AS way_pixels,
+            'area' AS feature,
+            way
+          FROM planet_osm_polygon
+          WHERE man_made = 'planter'
+            AND way_area > !pixel_width!::real * !pixel_height!::real
+        UNION ALL
+        SELECT
+            NULL::real AS way_pixels,
+            'node' AS feature,
+            way
+          FROM planet_osm_point
+          WHERE man_made = 'planter'
+        ) AS planters
+    properties:
+      minzoom: 18
   - id: street-lamps
     geometry: point
     <<: *extents
