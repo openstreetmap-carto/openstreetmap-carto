@@ -130,7 +130,6 @@
 @shield-repeat-distance: 400;
 @shield-margin: 40;
 @shield-font: @book-fonts;
-@shield-clip: false;
 
 @major-highway-text-repeat-distance: 50;
 @minor-highway-text-repeat-distance: 10;
@@ -1061,7 +1060,6 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
       [zoom >= 6][link != 'yes'],
       [zoom >= 10] {
         line-pattern-type: repeat;
-        line-pattern-alignment: global;
         line-pattern-width: [line_width];
         line-pattern-file: url("symbols/unpaved/unpaved_motorway-low-zoom.svg");
         [zoom >= 12] {
@@ -1105,7 +1103,6 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
       [zoom >= 6][link != 'yes'],
       [zoom >= 10] {
         line-pattern-type: repeat;
-        line-pattern-alignment: global;
         line-pattern-width: [line_width];
         line-pattern-file: url("symbols/unpaved/unpaved_trunk-low-zoom.svg");
         [zoom >= 12] {
@@ -1149,7 +1146,6 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
       [zoom >= 8][link != 'yes'],
       [zoom >= 10] {
         line-pattern-type: repeat;
-        line-pattern-alignment: global;
         line-pattern-width: [line_width];
         line-pattern-file: url("symbols/unpaved/unpaved_primary-low-zoom.svg");
         [zoom >= 12] {
@@ -1375,7 +1371,6 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
       [zoom >= 16][service = 'INT-normal'],
       [zoom >= 17][service = 'INT-minor'] {
         line-pattern-type: repeat;
-        line-pattern-alignment: global;
         line-pattern-file: url("symbols/unpaved/unpaved_residential-fill.svg"); 
         [service = 'INT-normal'] {
           line-pattern-width: [line_width] - 2 * [casing_width];
@@ -1984,7 +1979,6 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
         line-cap: round;
         b/line-pattern-width: 4;
         b/line-pattern-type: repeat;
-        b/line-pattern-alignment: global;
         b/line-pattern-file: url("symbols/unpaved/unpaved_platform-fill.svg"); 
         b/line-pattern-cap: round;
         b/line-pattern-join: round;
@@ -2095,7 +2089,6 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
   }
   [int_tc_type = 'tertiary'][zoom >= 15][int_surface = 'unpaved'] {
     line-pattern-type: repeat;
-    line-pattern-alignment: global;
     line-pattern-width: [line_width] * 1.6;
     line-pattern-file: url("symbols/unpaved/unpaved_residential-fill.svg");
     [zoom >= 16] {
@@ -2836,7 +2829,6 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
     shield-repeat-distance: @shield-repeat-distance;
     shield-margin: @shield-margin;
     shield-face-name: @shield-font;
-    shield-clip: @shield-clip;
 
     [highway = 'motorway'] {
       shield-fill: @motorway-shield;
@@ -2885,7 +2877,6 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
       shield-repeat-distance: @shield-repeat-distance;
       shield-margin: @shield-margin;
       shield-face-name: @shield-font;
-      shield-clip: @shield-clip;
 
       [highway = 'motorway'] {
         shield-fill: @motorway-shield;
@@ -3054,7 +3045,6 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
       text-size: 8;
       text-fill: black;
       text-spacing: 300;
-      text-clip: false;
       text-placement: line;
       text-face-name: @book-fonts;
       text-halo-radius: @standard-halo-radius;
@@ -3099,7 +3089,6 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
     text-size: 9;
     text-fill: black;
     text-spacing: 300;
-    text-clip: false;
     text-placement: line;
     text-halo-radius: @standard-halo-radius;
     text-halo-fill: @standard-halo-fill;
@@ -3477,7 +3466,6 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
       text-size: 10;
       text-dy: 6;
       text-spacing: 900;
-      text-clip: false;
       text-placement: line;
       text-face-name: @book-fonts;
       text-halo-radius: @standard-halo-radius;

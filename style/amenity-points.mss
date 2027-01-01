@@ -213,14 +213,12 @@
   [feature = 'tourism_camp_site'][zoom >= 16] {
     marker-file: url('symbols/tourism/camping.svg');
     marker-fill: @accommodation-icon;
-    marker-clip: false;
   }
 
   // Ford tagging on points - ford on lines is defined later
   [feature = 'highway_ford'][zoom >= 16] {
     marker-file: url('symbols/highway/ford.svg');
     marker-fill: @transportation-icon;
-    marker-clip: false;
   }
 
   [feature = 'tourism_caravan_site'][zoom >= 16] {
@@ -367,7 +365,6 @@
       marker-file: url('symbols/tourism/terminal.svg');
     }
       marker-fill: @man-made-icon;
-      marker-clip: false;
   }
 
   [feature = 'amenity_library'][zoom >= 16] {
@@ -697,7 +694,6 @@
   [feature = 'man_made_water_tower'][zoom >= 17] {
     marker-file: url('symbols/man_made/water_tower.svg');
     marker-fill: @man-made-icon;
-    marker-clip: false;
   }
 
   [feature = 'historic_memorial'][memorial = null][zoom >= 17],
@@ -1237,14 +1233,12 @@
   [feature = 'leisure_dance'][zoom >= 17] {
      marker-file: url('symbols/leisure/dance.svg');
      marker-fill: @leisure-green;
-     marker-clip: false;
   }
 
   // Slipway tagging on points - slipway on lines is defined later
   [feature = 'leisure_slipway'][zoom >= 17] {
     marker-file: url('symbols/leisure/slipway.svg');
     marker-fill: @transportation-icon;
-    marker-clip: false;
   }
 
   [feature = 'amenity_boat_rental'][zoom >= 17] {
@@ -1338,7 +1332,6 @@
   [feature = 'amenity_hunting_stand'][zoom >= 16] {
     marker-file: url('symbols/amenity/hunting_stand.svg');
     marker-fill: @man-made-icon;
-    marker-clip: false;
   }
 
   // waste_disposal tagging on ways - tagging on nodes is defined later
@@ -2813,7 +2806,6 @@
   [feature = 'man_made_ceremonial_gate'][zoom >= 17] {
     marker-file: url('symbols/man_made/ceremonial_gate.svg');
     marker-fill: @man-made-icon;
-    marker-clip: false;
   }
 }
 
