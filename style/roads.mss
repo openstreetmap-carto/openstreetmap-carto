@@ -836,13 +836,8 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
     [feature = 'highway_trunk'][link != 'yes'][zoom >= 6][zoom < 12],
     [feature = 'highway_trunk'][link = 'yes'][zoom >= 10][zoom < 12],
     [feature = 'highway_primary'][link != 'yes'][zoom >= 8][zoom < 12],
-    [feature = 'highway_primary'][link = 'yes'][zoom >= 10][zoom < 12],
-    [feature = 'highway_secondary'][zoom >= 11][zoom < 12] {
-      [feature = 'highway_motorway'],
-      [feature = 'highway_trunk'],
-      [feature = 'highway_primary'] {
-        line-width: [line_width] + 2 * @lowzoom-halo-width;
-      }
+    [feature = 'highway_primary'][link = 'yes'][zoom >= 10][zoom < 12] {
+      line-width: [line_width] + 2 * @lowzoom-halo-width;
       line-color: @lowzoom-halo-color;
       line-opacity: @lowzoom-halo-opacity;
     }
