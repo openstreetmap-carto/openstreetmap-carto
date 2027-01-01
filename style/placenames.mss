@@ -433,8 +433,8 @@
       text-halo-radius: @standard-halo-radius * 1.5;
       [zoom >= 14] {
         text-size: 10;
-        text-wrap-width: 45; // 4.5 em
-        text-line-spacing: -0.8; // -0.08 em
+        text-wrap-width: 50; // 5.0 em
+        text-line-spacing: -0.50; // -0.05 em
         text-margin: 7.0; // 0.7 em
       }
       [zoom >= 15] {
