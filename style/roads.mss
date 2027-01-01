@@ -1193,8 +1193,6 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
         line-pattern-file: url("symbols/unpaved/unpaved_secondary-fill.svg");          
         line-pattern-cap: round;
         line-pattern-join: round;
-        /* at z12 the links get the pattern at the width of a secondary road, as before */
-        [zoom = 12][link = 'yes'] { line-pattern-width: 2.9; }
         [zoom >= 13] {
           #bridges {
             line-pattern-width: [line_width] - 2 * [bridge_casing_width];
