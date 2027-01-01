@@ -18,7 +18,6 @@
       polygon-fill: @building-fill;
       line-color: @building-line;
       line-width: .75;
-      line-clip: false;
     }
     [amenity = 'place_of_worship'],
     [aeroway = 'terminal'],
