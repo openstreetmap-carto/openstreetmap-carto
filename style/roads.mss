@@ -295,12 +295,7 @@
       [zoom >= 14][service = 'INT-normal'],
       [zoom >= 16][service = 'INT-minor'] {
         line-color: @service-casing;
-        [service = 'INT-normal'] {
-          line-width: [line_width];
-        }
-        [service = 'INT-minor'] {
-          line-width: [line_width];
-        }
+        line-width: [line_width];
         #roads-casing {
           line-join: round;
           line-cap: round;
@@ -1353,24 +1348,14 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
       [zoom >= 14][service = 'INT-normal'],
       [zoom >= 16][service = 'INT-minor'] {
         line-color: @service-fill;
-        [service = 'INT-normal'] {
-          line-width: [line_width] - 2 * [casing_width];
-        }
-        [service = 'INT-minor'] {
-          line-width: [line_width] - 2 * [casing_width];
-        }
+        line-width: [line_width] - 2 * [casing_width];
         line-join: round;
         line-cap: round;
         #tunnels {
           line-color: darken(white, 5%);
         }
         #bridges {
-          [service = 'INT-normal'] {
-            line-width: [line_width] - 2 * [bridge_casing_width];
-          }
-          [service = 'INT-minor'] {
-            line-width: [line_width] - 2 * [bridge_casing_width];
-          }
+          line-width: [line_width] - 2 * [bridge_casing_width];
         }
       }
     }
@@ -1382,21 +1367,11 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
         line-pattern-type: repeat;
         line-pattern-alignment: global;
         line-pattern-file: url("symbols/unpaved/unpaved_residential-fill.svg"); 
-        [service = 'INT-normal'] {
-          line-pattern-width: [line_width] - 2 * [casing_width];
-        }
-        [service = 'INT-minor'] {
-          line-pattern-width: [line_width] - 2 * [casing_width];
-        }
+        line-pattern-width: [line_width] - 2 * [casing_width];
         line-pattern-join: round;
         line-pattern-cap: round;
         #bridges {
-          [service = 'INT-normal'] {
-            line-pattern-width: [line_width] - 2 * [bridge_casing_width];
-          }
-          [service = 'INT-minor'] {
-            line-pattern-width: [line_width] - 2 * [bridge_casing_width];
-          }
+          line-pattern-width: [line_width] - 2 * [bridge_casing_width];
         }
       }
     }
