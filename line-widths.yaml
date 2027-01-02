@@ -37,7 +37,7 @@ progressions:
   service_casing:          {14: 0.55, 16: 0.6, 17: 0.8}  # z15 likewise
 
   major_bridge_casing:     {12: 0.5, 15: 0.75, 17: 1}  # z14 likewise
-  secondary_bridge_casing: {12: 0.1, 13: 0.5, 14: 0.6, 15: 0.75, 17: 1}  # z12 is the minor bridge casing
+  secondary_bridge_casing: {12: 0.5, 14: 0.6, 15: 0.75, 17: 1}
   minor_bridge_casing:     {12: 0.1, 13: 0.5, 15: 0.75, 17: 0.8}
   service_bridge_casing:   {14: 0.5, 16: 0.75, 17: 0.8}  # z15 likewise
 
